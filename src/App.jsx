@@ -1,35 +1,63 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import {
+  Box,
+  Button,
+  Dialog,
+  Typography,
+  useScrollTrigger,
+  TextField,
+  FormLabel,
+  InputLabel,
+} from "@mui/material";
+import React from "react";
+import { useState } from "react";
+import { SimpleTextField } from "./Components/SimpleFields";
+// import { SimpleTextField } from "./SimpleFields";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
+  const [open, setOpen] = useState(false);
+  const handleOpen = () => {
+    setOpen(!open);
+  };
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+        }}
+      >
+        <Button onClick={handleOpen}>Open Address</Button>
+      </Box>
+      <Dialog fullWidth={true} open={open} onClose={handleOpen}>
+        <Box sx={{ maxWidth: "808px", m: "24px", display:"flex", flexDirection:'column', gap:'16px' }}>
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Typography>Add New Billing</Typography>
+            <Button onClick={handleOpen}>X</Button>
+          </Box>
+          <Box>
+            <SimpleTextField label={"Search Online"} />
+          </Box>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr 1fr",
+              gap: "16px 24px",
+            }}
+          >
+            <SimpleTextField label={"Address Type"} />
+            <SimpleTextField label={"Label"} />
+            <SimpleTextField label={"Street number"} />
+            <SimpleTextField label={"Street 1"} />
+            <SimpleTextField label={"Suburb"} />
+            <SimpleTextField label={"City"} />
+          </Box>
+          <Box></Box>
+          <Box></Box>
+          <Box></Box>
+        </Box>
+      </Dialog>
+    </div>
+  );
 }
-
-export default App
