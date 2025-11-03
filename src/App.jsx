@@ -27,6 +27,11 @@ export default function App() {
     attentionTo: "",
   };
   const [newBilling, setNewBilling] = useState(initialValue);
+  const [addressTypes, setAddressTypes] = useState([]);
+  const [countries, setCountries] = useState();
+  const [states, setStates] = useState([]);
+  const [errors, setErrors] = useState({});
+
   const handleChange = (e) => {
     e.preventDefault();
     const { name, value } = e.target;
@@ -36,8 +41,6 @@ export default function App() {
     }));
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
-  const [countries, setCountries] = useState();
-  const [states, setStates] = useState([]);
 
   useEffect(() => {
     const CountryList = Country.getAllCountries();
@@ -56,7 +59,6 @@ export default function App() {
     // }
   }, [newBilling.country]);
 
-  const [addressTypes, setAddressTypes] = useState([]);
   useEffect(() => {
     const types = [
       { name: "Home", value: "home" },
@@ -64,6 +66,7 @@ export default function App() {
     ];
     setAddressTypes(types);
   }, []);
+
   const handleSave = (e) => {
     e.preventDefault();
     const newErrors = {};
@@ -75,7 +78,6 @@ export default function App() {
     if (Object.keys(newErrors).length > 0) return;
     console.log(newBilling);
   };
-  const [errors, setErrors] = useState({});
 
   return (
     <div>
@@ -115,14 +117,21 @@ export default function App() {
           component={"form"}
           onSubmit={handleSave}
         >
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+            }}
+          >
             <Typography sx={{ fontWeight: "700", color: "#111827" }}>
               Add New Billing
             </Typography>
-            <Button onClick={handleOpen} color="#4B5563">
-              X
-            </Button>
+            <Box
+              onClick={handleOpen}
+              sx={{ color: "#4B5563", "&:hover": { color: "red" } }}
+            ></Box>
           </Box>
+
           <Box>
             <SimpleTextField
               label={"Search Online"}
@@ -136,7 +145,10 @@ export default function App() {
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
+              gridTemplateColumns: {
+                sm: "1fr 1fr",
+                xs: "1fr",
+              },
               gap: "16px 24px",
             }}
           >
@@ -193,7 +205,11 @@ export default function App() {
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr 1fr",
+              gridTemplateColumns: {
+                md: "1fr 1fr 1fr",
+                sm: "1fr 1fr",
+                xs: "1fr",
+              },
               gap: "16px 24px",
             }}
           >
@@ -224,7 +240,7 @@ export default function App() {
               helperText={errors.postCode}
             />
           </Box>
-          <Box sx={{ width: "368px" }}>
+          <Box sx={{ width: { lg: "368px" } }}>
             <SimpleTextField
               label={"Attention To"}
               name={"attentionTo"}
@@ -238,7 +254,10 @@ export default function App() {
             <Button
               color="error"
               variant="outlined"
-              onClick={() => setNewBilling(initialValue)}
+              onClick={() => {
+                setNewBilling(initialValue);
+                setErrors({});
+              }}
             >
               Cancel
             </Button>
