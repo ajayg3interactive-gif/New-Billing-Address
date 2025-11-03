@@ -12,7 +12,8 @@ export default function App() {
   const handleOpen = () => {
     setOpen(!open);
   };
-  const [newBilling, setNewBilling] = useState({
+
+  const initialValue = {
     searchOnline: "",
     addressType: "",
     label: "",
@@ -24,7 +25,8 @@ export default function App() {
     state: "",
     postCode: "",
     attentionTo: "",
-  });
+  };
+  const [newBilling, setNewBilling] = useState(initialValue);
   const handleChange = (e) => {
     e.preventDefault();
     const { name, value } = e.target;
@@ -236,7 +238,7 @@ export default function App() {
             <Button
               color="error"
               variant="outlined"
-              onClick={() => setNewBilling([])}
+              onClick={() => setNewBilling(initialValue)}
             >
               Cancel
             </Button>
