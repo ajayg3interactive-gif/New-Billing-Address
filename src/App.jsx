@@ -5,6 +5,7 @@ import {
   SelectWithLabelPlaceHolder,
   SimpleTextField,
 } from "./Components/SimpleFields";
+import { CancelIcon } from "./SvgIcons";
 // import { SimpleTextField } from "./SimpleFields";
 
 export default function App() {
@@ -90,7 +91,10 @@ export default function App() {
         }}
       >
         {/* {console.log(Country.getAllCountries())} */}
-        <Button onClick={handleOpen} sx={{ fontWeight: 500, fontSize: "16px" }}>
+        <Button
+          onClick={handleOpen}
+          sx={{ fontWeight: 500, fontSize: "20px", fontFamily: "Nunito" }}
+        >
           Open Address
         </Button>
       </Box>
@@ -113,6 +117,8 @@ export default function App() {
             display: "flex",
             flexDirection: "column",
             gap: "16px",
+            maxHeight: "764px",
+            overflow: "hidden",
           }}
           component={"form"}
           onSubmit={handleSave}
@@ -123,134 +129,160 @@ export default function App() {
               justifyContent: "space-between",
             }}
           >
-            <Typography sx={{ fontWeight: "700", color: "#111827" }}>
+            <Typography
+              sx={{
+                fontWeight: "700",
+                color: "#111827",
+                fontSize: "20px",
+                fontFamily: "Nunito",
+              }}
+            >
               Add New Billing
             </Typography>
             <Button
               onClick={handleOpen}
               sx={{ color: "#4B5563", "&:hover": { color: "red" } }}
-            >X</Button>
+            >
+              <CancelIcon />
+            </Button>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              maxHeight: "540px",
+              flexDirection: "column",
+              gap: "16px",
+              overflowY: "scroll",
+            }}
+          >
+            <Box>
+              <SimpleTextField
+                label={"Search Online"}
+                onChange={handleChange}
+                name={"searchOnline"}
+                value={newBilling.searchOnline}
+                error={!!errors.searchOnline}
+                helperText={errors.searchOnline}
+              />
+            </Box>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: {
+                  sm: "1fr 1fr",
+                  xs: "1fr",
+                },
+                gap: "16px 24px",
+              }}
+            >
+              <SelectWithLabelPlaceHolder
+                label={"Address Type"}
+                name={"addressType"}
+                value={newBilling.addressType}
+                onChange={handleChange}
+                list={addressTypes}
+                error={!!errors.addressType}
+                helperText={errors.addressType}
+              />
+              <SimpleTextField
+                label={"Label"}
+                name={"label"}
+                value={newBilling.label}
+                onChange={handleChange}
+                error={!!errors.label}
+                helperText={errors.label}
+              />
+              <SimpleTextField
+                label={"Street number"}
+                name={"streetNumber"}
+                value={newBilling.streetNumber}
+                onChange={handleChange}
+                error={!!errors.streetNumber}
+                helperText={errors.streetNumber}
+              />
+              <SimpleTextField
+                label={"Street 1"}
+                name={"street1"}
+                value={newBilling.street1}
+                onChange={handleChange}
+                error={!!errors.street1}
+                helperText={errors.street1}
+              />
+              <SimpleTextField
+                label={"Suburb"}
+                name={"suburb"}
+                value={newBilling.suburb}
+                onChange={handleChange}
+                error={!!errors.suburb}
+                helperText={errors.suburb}
+              />
+              <SimpleTextField
+                label={"City"}
+                name={"city"}
+                value={newBilling.city}
+                onChange={handleChange}
+                error={!!errors.city}
+                helperText={errors.city}
+              />
+            </Box>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: {
+                  md: "1fr 1fr 1fr",
+                  sm: "1fr 1fr",
+                  xs: "1fr",
+                },
+                gap: "16px 24px",
+              }}
+            >
+              <SelectWithLabelPlaceHolder
+                label={"Country"}
+                name={"country"}
+                value={newBilling.country}
+                onChange={handleChange}
+                list={countries}
+                error={!!errors.country}
+                helperText={errors.country}
+              />
+              <SelectWithLabelPlaceHolder
+                label={"State"}
+                name={"state"}
+                value={newBilling.state}
+                onChange={handleChange}
+                list={states}
+                error={!!errors.state}
+                helperText={errors.state}
+              />
+              <SimpleTextField
+                label={"Post Code"}
+                name={"postCode"}
+                value={newBilling.postCode}
+                onChange={handleChange}
+                error={!!errors.postCode}
+                helperText={errors.postCode}
+              />
+            </Box>
+            <Box sx={{ width: { lg: "368px" } }}>
+              <SimpleTextField
+                label={"Attention To"}
+                name={"attentionTo"}
+                value={newBilling.attentionTo}
+                onChange={handleChange}
+                error={!!errors.attentionTo}
+                helperText={errors.attentionTo}
+              />
+            </Box>
           </Box>
 
-          <Box>
-            <SimpleTextField
-              label={"Search Online"}
-              onChange={handleChange}
-              name={"searchOnline"}
-              value={newBilling.searchOnline}
-              error={!!errors.searchOnline}
-              helperText={errors.searchOnline}
-            />
-          </Box>
           <Box
             sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                sm: "1fr 1fr",
-                xs: "1fr",
-              },
-              gap: "16px 24px",
+              display: "flex",
+              justifyContent: "center",
+              gap: "16px",
+              // position: "fixed",
             }}
           >
-            <SelectWithLabelPlaceHolder
-              label={"Address Type"}
-              name={"addressType"}
-              value={newBilling.addressType}
-              onChange={handleChange}
-              list={addressTypes}
-              error={!!errors.addressType}
-              helperText={errors.addressType}
-            />
-            <SimpleTextField
-              label={"Label"}
-              name={"label"}
-              value={newBilling.label}
-              onChange={handleChange}
-              error={!!errors.label}
-              helperText={errors.label}
-            />
-            <SimpleTextField
-              label={"Street number"}
-              name={"streetNumber"}
-              value={newBilling.streetNumber}
-              onChange={handleChange}
-              error={!!errors.streetNumber}
-              helperText={errors.streetNumber}
-            />
-            <SimpleTextField
-              label={"Street 1"}
-              name={"street1"}
-              value={newBilling.street1}
-              onChange={handleChange}
-              error={!!errors.street1}
-              helperText={errors.street1}
-            />
-            <SimpleTextField
-              label={"Suburb"}
-              name={"suburb"}
-              value={newBilling.suburb}
-              onChange={handleChange}
-              error={!!errors.suburb}
-              helperText={errors.suburb}
-            />
-            <SimpleTextField
-              label={"City"}
-              name={"city"}
-              value={newBilling.city}
-              onChange={handleChange}
-              error={!!errors.city}
-              helperText={errors.city}
-            />
-          </Box>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                md: "1fr 1fr 1fr",
-                sm: "1fr 1fr",
-                xs: "1fr",
-              },
-              gap: "16px 24px",
-            }}
-          >
-            <SelectWithLabelPlaceHolder
-              label={"Country"}
-              name={"country"}
-              value={newBilling.country}
-              onChange={handleChange}
-              list={countries}
-              error={!!errors.country}
-              helperText={errors.country}
-            />
-            <SelectWithLabelPlaceHolder
-              label={"State"}
-              name={"state"}
-              value={newBilling.state}
-              onChange={handleChange}
-              list={states}
-              error={!!errors.state}
-              helperText={errors.state}
-            />
-            <SimpleTextField
-              label={"Post Code"}
-              name={"postCode"}
-              value={newBilling.postCode}
-              onChange={handleChange}
-              error={!!errors.postCode}
-              helperText={errors.postCode}
-            />
-          </Box>
-          <Box sx={{ width: { lg: "368px" } }}>
-            <SimpleTextField
-              label={"Attention To"}
-              name={"attentionTo"}
-              value={newBilling.attentionTo}
-              onChange={handleChange}
-              error={!!errors.attentionTo}
-              helperText={errors.attentionTo}
-            />
-          </Box>
-          <Box sx={{ display: "flex", justifyContent: "center", gap: "16px" }}>
             <Button
               color="error"
               variant="outlined"
@@ -258,10 +290,15 @@ export default function App() {
                 setNewBilling(initialValue);
                 setErrors({});
               }}
+              sx={{ textTransform: "none" }}
             >
               Cancel
             </Button>
-            <Button variant="contained" type="submit">
+            <Button
+              variant="contained"
+              type="submit"
+              sx={{ textTransform: "none" }}
+            >
               Save
             </Button>
           </Box>
