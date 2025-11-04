@@ -126,10 +126,10 @@ export default function App() {
             <Typography sx={{ fontWeight: "700", color: "#111827" }}>
               Add New Billing
             </Typography>
-            <Box
+            <Button
               onClick={handleOpen}
               sx={{ color: "#4B5563", "&:hover": { color: "red" } }}
-            ></Box>
+            >X</Button>
           </Box>
 
           <Box>
